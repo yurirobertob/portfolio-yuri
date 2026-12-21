@@ -1,1 +1,6 @@
 .vercel
+.superpowers/
+
+tools/node_modules/
+cases/
+docs/
