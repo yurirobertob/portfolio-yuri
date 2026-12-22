@@ -49,7 +49,7 @@ main { padding: 0 var(--pad); max-width: 1320px; margin: 0 auto; }
 .bloco h2, .final h2 { font-size: clamp(32px, 5vw, 64px); font-weight: 700; }
 .lead { margin-top: 16px; max-width: 56ch; color: var(--texto-2); }
 
-.vitrine { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 48px; }
+.vitrine { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 48px; }
 .cartao { display: flex; flex-direction: column; gap: 10px; }
 .cartao .janela { transition: transform .2s ease, border-color .2s ease; }
 .cartao:hover .janela { transform: translateY(-4px); border-color: var(--laranja); }
