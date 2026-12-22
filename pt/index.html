@@ -18,146 +18,156 @@
 <link href="https://framerusercontent.com/images/eRcf2zzs9aXH1V6JlfILjVuc10.png" rel="icon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/pt.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
 <header class="topo">
-  <a class="marca" href="/pt"><span class="ponto"></span>Yuri Roberto</a>
-  <nav>
-    <a href="#projetos">Projetos</a>
-    <a href="#automacao">Automação</a>
-    <a href="#como">Como funciona</a>
-    <a class="idioma" href="/" hreflang="en" lang="en">English portfolio</a>
-  </nav>
+  <div class="topo-in">
+    <a class="marca" href="/pt">Yuri Roberto</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
+    <nav id="menu" class="menu" aria-label="Principal">
+      <a href="#projetos">Projetos</a>
+      <a href="#automacao">Automação</a>
+      <a href="#como">Como funciona</a>
+      <a class="idioma" href="/" hreflang="en" lang="en">English portfolio</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 
   <section class="hero">
-    <p class="selo">Sites e automação · Goiânia, atendo todo o Brasil</p>
-    <h1>Site que vende <span class="destaque">sozinho.</span></h1>
-    <p class="sub">Eu desenho e programo. Você fala comigo, não com uma agência. No ar em semanas, sem template genérico.</p>
-    <a class="botao" href="https://wa.me/5562981194490?text=Oi%20Yuri%2C%20vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento." rel="noopener">Pedir orçamento no WhatsApp</a>
-    <div class="palco" aria-hidden="false">
-      <div class="janela grande">
-        <div class="barra"><i></i><i></i><i></i><span>ppachecoimoveis.com.br</span></div>
-        <video muted loop playsinline preload="metadata" poster="/assets/vitrine/ppacheco.jpg" aria-label="Site da P. Pacheco Imóveis rolando">
-          <source src="/assets/vitrine/ppacheco.webm" type="video/webm">
-          <source src="/assets/vitrine/ppacheco.mp4" type="video/mp4">
-        </video>
+    <div class="hero-in">
+      <p class="selo">Sites e automação · Goiânia, atendo todo o Brasil</p>
+      <h1>Site que vende sozinho.</h1>
+      <p class="sub">Eu desenho e programo. Você fala comigo, não com uma agência. No ar em semanas, sem template genérico.</p>
+      <a class="botao" href="https://wa.me/5562981194490?text=Oi%20Yuri%2C%20vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento." rel="noopener">Pedir orçamento no WhatsApp</a>
+      <p class="assinatura"><b class="assinatura-nome">Yuri Roberto</b><span><b>Design &amp; código</b>, <i>Goiânia</i></span></p>
+    </div>
+    <span class="rolar" aria-hidden="true"></span>
+  </section>
+
+  <section class="manifesto" aria-label="Manifesto">
+    <p>Site bonito que não vende é decoração cara. Eu desenho e&nbsp;programo cada página pensando em uma coisa só: transformar quem visita em alguém que chama você no WhatsApp.</p>
+  </section>
+
+  <section id="projetos" class="bloco">
+    <div class="caixa">
+      <h2>Sites no ar, de verdade</h2>
+      <p class="lead">Cada um abaixo está rodando agora. O vídeo mostra o site real, não uma imagem montada.</p>
+      <div class="vitrine">
+
+        <article class="cartao">
+          <div class="midia">
+            <video muted loop playsinline preload="metadata" poster="/assets/vitrine/ppacheco.jpg" aria-label="Rolagem do site da P. Pacheco Imóveis">
+              <source src="/assets/vitrine/ppacheco.webm" type="video/webm">
+              <source src="/assets/vitrine/ppacheco.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="url">ppachecoimoveis.com.br</p>
+          <h3>P. Pacheco Imóveis</h3>
+          <p>Busca de imóveis por bairro, cidade e código, com um painel que mostra quantos visitantes viraram conversa no WhatsApp.</p>
+          <a class="ver" href="https://ppachecoimoveis.com.br" rel="noopener">Ver o site →</a>
+        </article>
+
+        <article class="cartao">
+          <div class="midia">
+            <video muted loop playsinline preload="metadata" poster="/assets/vitrine/dozeplast.jpg" aria-label="Rolagem do site da Doze Plast">
+              <source src="/assets/vitrine/dozeplast.webm" type="video/webm">
+              <source src="/assets/vitrine/dozeplast.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="url">dozeplast.com.br</p>
+          <h3>Doze Plast</h3>
+          <p>Loja de fábrica de cadeiras e mesas. A página separa casa, comercial e eventos, e todo caminho termina em pedido de orçamento.</p>
+          <a class="ver" href="https://dozeplast.com.br" rel="noopener">Ver o site →</a>
+        </article>
+
+        <article class="cartao">
+          <div class="midia">
+            <video muted loop playsinline preload="metadata" poster="/assets/vitrine/rubineiro.jpg" aria-label="Rolagem do site Rubineiro">
+              <source src="/assets/vitrine/rubineiro.webm" type="video/webm">
+              <source src="/assets/vitrine/rubineiro.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="url">rubineiro.com.br</p>
+          <h3>Rubineiro</h3>
+          <p>Calculadoras e guias para jogadores de Tibia. Ferramenta com busca, cálculo na hora e muito conteúdo organizado.</p>
+          <a class="ver" href="https://rubineiro.com.br" rel="noopener">Ver o site →</a>
+        </article>
+
+        <article class="cartao">
+          <div class="midia">
+            <video muted loop playsinline preload="metadata" poster="/assets/vitrine/goscout.jpg" aria-label="Rolagem do painel do GoScout">
+              <source src="/assets/vitrine/goscout.webm" type="video/webm">
+              <source src="/assets/vitrine/goscout.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="url">goscout.com.br</p>
+          <h3>GoScout</h3>
+          <p>Landing de uma plataforma de análise estatística de futebol. Mensagem direta, números do produto e as camadas de leitura do jogo, desenhada e programada por mim.</p>
+          <a class="ver" href="/projects/goscout">Ver o case →</a>
+        </article>
+
       </div>
     </div>
   </section>
 
-  <section id="projetos" class="bloco">
-    <h2>Sites no ar, de verdade</h2>
-    <p class="lead">Cada um abaixo está rodando agora. O vídeo mostra o site real, não uma imagem montada.</p>
-    <div class="vitrine">
-
-      <article class="cartao">
-        <div class="janela">
-          <div class="barra"><i></i><i></i><i></i><span>ppachecoimoveis.com.br</span></div>
-          <video muted loop playsinline preload="metadata" poster="/assets/vitrine/ppacheco.jpg" aria-label="Rolagem do site da P. Pacheco Imóveis">
-            <source src="/assets/vitrine/ppacheco.webm" type="video/webm">
-            <source src="/assets/vitrine/ppacheco.mp4" type="video/mp4">
-          </video>
-        </div>
-        <h3>P. Pacheco Imóveis</h3>
-        <p>Busca de imóveis por bairro, cidade e código, com um painel que mostra quantos visitantes viraram conversa no WhatsApp.</p>
-        <a class="ver" href="https://ppachecoimoveis.com.br" rel="noopener">Ver o site →</a>
-      </article>
-
-      <article class="cartao">
-        <div class="janela">
-          <div class="barra"><i></i><i></i><i></i><span>dozeplast.com.br</span></div>
-          <video muted loop playsinline preload="metadata" poster="/assets/vitrine/dozeplast.jpg" aria-label="Rolagem do site da Doze Plast">
-            <source src="/assets/vitrine/dozeplast.webm" type="video/webm">
-            <source src="/assets/vitrine/dozeplast.mp4" type="video/mp4">
-          </video>
-        </div>
-        <h3>Doze Plast</h3>
-        <p>Loja de fábrica de cadeiras e mesas. A página separa casa, comercial e eventos, e todo caminho termina em pedido de orçamento.</p>
-        <a class="ver" href="https://dozeplast.com.br" rel="noopener">Ver o site →</a>
-      </article>
-
-      <article class="cartao">
-        <div class="janela">
-          <div class="barra"><i></i><i></i><i></i><span>rubineiro.com.br</span></div>
-          <video muted loop playsinline preload="metadata" poster="/assets/vitrine/rubineiro.jpg" aria-label="Rolagem do site Rubineiro">
-            <source src="/assets/vitrine/rubineiro.webm" type="video/webm">
-            <source src="/assets/vitrine/rubineiro.mp4" type="video/mp4">
-          </video>
-        </div>
-        <h3>Rubineiro</h3>
-        <p>Calculadoras e guias para jogadores de Tibia. Ferramenta com busca, cálculo na hora e muito conteúdo organizado.</p>
-        <a class="ver" href="https://rubineiro.com.br" rel="noopener">Ver o site →</a>
-      </article>
-
-      <article class="cartao">
-        <div class="janela">
-          <div class="barra"><i></i><i></i><i></i><span>goscout.com.br</span></div>
-          <video muted loop playsinline preload="metadata" poster="/assets/vitrine/goscout.jpg" aria-label="Rolagem do painel do GoScout">
-            <source src="/assets/vitrine/goscout.webm" type="video/webm">
-            <source src="/assets/vitrine/goscout.mp4" type="video/mp4">
-          </video>
-        </div>
-        <h3>GoScout</h3>
-        <p>Landing de uma plataforma de análise estatística de futebol. Mensagem direta, números do produto e as camadas de leitura do jogo, desenhada e programada por mim.</p>
-        <a class="ver" href="/projects/goscout">Ver o case →</a>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="automacao" class="bloco">
-    <h2>Robôs que trabalham no seu lugar</h2>
-    <p class="lead">Tarefa repetitiva no WhatsApp ou no Telegram vira automação. Eu monto, deixo rodando e você só vê o resultado.</p>
-    <div class="grade">
-      <article class="item">
-        <p class="numero">2.686</p>
-        <h3>Ofertas publicadas sozinhas</h3>
-        <p>Um robô varre quatro lojas online, dá nota para cada desconto e posta as melhores no WhatsApp e no Telegram, sem ninguém digitar.</p>
-        <div class="celular" role="img" aria-label="Exemplo de mensagem de oferta no Telegram">
-          <p class="exemplo">Exemplo de mensagem</p>
-          <div class="bolha"><b>🔥 Oferta com nota 9,1</b><br>Fritadeira elétrica 4 L<br><b>38% de desconto</b> hoje<br><span class="link">Ver na loja →</span></div>
-          <div class="bolha"><b>⚡ Nota 8,7</b><br>Fone Bluetooth com cancelamento de ruído<br><b>27% de desconto</b> hoje<br><span class="link">Ver na loja →</span></div>
-        </div>
-      </article>
-      <article class="item">
-        <p class="numero">7h30</p>
-        <h3>O resumo do dia, no celular</h3>
-        <p>Todo dia útil, um bot me manda o que receber, o que entregar e o que cobrar. Serve de modelo para o que posso montar para o seu negócio.</p>
-        <div class="celular" role="img" aria-label="Exemplo de resumo diário no Telegram">
-          <p class="exemplo">Exemplo de mensagem</p>
-          <div class="bolha"><b>Bom dia ☀️</b><br>Hoje: 2 entregas e 1 cobrança.<br>Atrasados: nenhum.</div>
-        </div>
-      </article>
-    </div>
-  </section>
-
   <section id="como" class="bloco">
-    <h2>Como funciona</h2>
-    <ol class="passos">
-      <li><span>1</span><div><h3>Conversa</h3><p>Você me conta o negócio no WhatsApp. Eu digo o que faz sentido fazer e o que não.</p></div></li>
-      <li><span>2</span><div><h3>Protótipo</h3><p>Você vê o site na tela antes de ele existir de verdade. Ajusta o que quiser.</p></div></li>
-      <li><span>3</span><div><h3>No ar</h3><p>Eu publico, configuro domínio e medição e te mostro como o site funciona.</p></div></li>
-    </ol>
-  </section>
-
-  <section class="bloco sobre">
-    <div>
-      <h2>Quem faz</h2>
-      <p>Sou o Yuri, designer em Goiânia. Hoje desenho e programo os meus próprios produtos. Quando você me contrata, quem desenha é quem programa: não existe telefone sem fio entre designer e desenvolvedor.</p>
+    <div class="caixa">
+      <h2>Como funciona</h2>
+      <ol class="pilares">
+        <li><span class="rotulo">01</span><h3>Conversa</h3><p>Você me conta o negócio no WhatsApp. Eu digo o que faz sentido fazer e o que não.</p></li>
+        <li><span class="rotulo">02</span><h3>Protótipo</h3><p>Você vê o site na tela antes de ele existir de verdade. Ajusta o que quiser.</p></li>
+        <li><span class="rotulo">03</span><h3>No ar</h3><p>Eu publico, configuro domínio e medição e te mostro como o site funciona.</p></li>
+      </ol>
     </div>
-    <p class="destaque-num"><b>5 anos</b> de direção de arte antes de virar produto</p>
   </section>
 
-  <section class="final">
-    <h2>Vamos conversar?</h2>
-    <p>Conte o que você precisa e eu respondo pelo WhatsApp.</p>
-    <a class="botao" href="https://wa.me/5562981194490?text=Oi%20Yuri%2C%20vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento." rel="noopener">Pedir orçamento no WhatsApp</a>
+  <section id="automacao" class="bloco claro">
+    <div class="caixa claro-grade">
+      <div class="claro-texto">
+        <h2>Robôs que trabalham no seu lugar</h2>
+        <p class="lead">Tarefa repetitiva no WhatsApp ou no Telegram vira automação. Eu monto, deixo rodando e você só vê o resultado.</p>
+        <div class="quem">
+          <h2>Quem faz</h2>
+          <p>Sou o Yuri, product engineer em Goiânia. Levo o produto do design ao código e além dele: publico, meço o que acontece e ajusto. Quando você me contrata, quem desenha é quem programa: não existe telefone sem fio entre designer e desenvolvedor.</p>
+        </div>
+      </div>
+      <ul class="numeros">
+        <li><p class="numero">2.686</p><div><h3>Ofertas publicadas sozinhas</h3><p>Um robô varre quatro lojas online, dá nota para cada desconto e posta as melhores no WhatsApp e no Telegram, sem ninguém digitar.</p></div></li>
+        <li><p class="numero">7h30</p><div><h3>O resumo do dia, no celular</h3><p>Todo dia útil, um bot me manda o que receber, o que entregar e o que cobrar. Serve de modelo para o que posso montar para o seu negócio.</p></div></li>
+        <li><p class="numero">5 anos</p><div><h3>de direção de arte antes de virar produto</h3></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloco contato" id="contato">
+    <div class="caixa contato-grade">
+      <div>
+        <h2>Vamos conversar?</h2>
+        <p>Conte o que você precisa e eu respondo pelo WhatsApp.</p>
+        <a class="email" href="mailto:design@yuriroberto.com">design@yuriroberto.com</a>
+        <a class="botao verde" href="https://wa.me/5562981194490?text=Oi%20Yuri%2C%20vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento." rel="noopener">Pedir orçamento no WhatsApp</a>
+      </div>
+      <!-- Sem JS o form posta direto em /api/contato (form-urlencoded). Com JS: enviar() em pt.js. -->
+      <form class="form" action="/api/contato" method="post" aria-label="Pedido de orçamento">
+        <label class="sr" for="f-nome">Nome</label>
+        <input id="f-nome" name="nome" type="text" placeholder="Nome" autocomplete="name" maxlength="120" required>
+        <label class="sr" for="f-email">E-mail</label>
+        <input id="f-email" name="email" type="email" placeholder="E-mail" autocomplete="email" maxlength="200" required>
+        <label class="sr" for="f-whats">WhatsApp</label>
+        <input id="f-whats" name="whatsapp" type="tel" placeholder="WhatsApp" autocomplete="tel" inputmode="tel" pattern="\D*(\d\D*){10,}" title="DDD e número, ex.: 62 99999-9999" maxlength="40" required>
+        <label class="sr" for="f-detalhes">Detalhes do projeto</label>
+        <textarea id="f-detalhes" name="detalhes" rows="4" placeholder="Detalhes do projeto" maxlength="5000" required></textarea>
+        <div class="pote" aria-hidden="true"><label for="f-site">Site</label><input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="enviar" type="submit">Enviar pedido</button>
+        <p class="aviso" role="status" aria-live="polite"></p>
+      </form>
+    </div>
   </section>
 
 </main>

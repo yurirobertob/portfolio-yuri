@@ -1,116 +1,248 @@
-/* /pt: Vitrine viva. Página para clientes no Brasil. Independente do site.css. */
+/* /pt: estilo thiagor.com.br. Página para clientes no Brasil. Independente do site.css.
+   Tokens fechados no TIME.md (T1). Hex só aqui no :root. */
 :root {
-  --fundo: #0b0b0c;
-  --painel: #161618;
-  --linha: rgba(244, 241, 234, 0.12);
-  --texto: #f4f1ea;
-  --texto-2: #b9b5ac;
-  --laranja: #ff6a2b;
-  --pad: clamp(20px, 5vw, 80px);
+  --c-ink: #111111;
+  --c-black: #000000;
+  --c-warm: #CFCBC7;
+  --c-light: #F0F0F0;
+  --c-white: #FFFFFF;
+  --c-muted: #ABABAB;
+  --c-body-light: #363636;
+  --c-label: #54595F;
+  --c-btn-text: #E2E1E0;
+  --c-whatsapp: #61CE70;
+  --grad-manifesto: linear-gradient(#EEE6E2 30%, #222020 80%);
+  --linha-escuro: rgba(255, 255, 255, .15);
+  --linha-claro: rgba(17, 17, 17, .15);
+
+  --font: 'Poppins', system-ui, sans-serif;
+  --fs-h1: 38px;
+  --fs-sub: 16px;
+  --fs-manifesto: 36px;
+  --ls-manifesto: -1.8px;
+  --fs-h2: 30px;
+  --fs-h2-contato: 28px;
+  --fs-h3: 22px;
+  --fs-h3-lista: 19px;
+  --fs-body: 16px;
+  --fs-small: 15px;
+  --fs-label: 15px;
+  --fs-num: 56px;
+  --fs-btn: 16px;
+  --fs-sig-name: 24px;
+  --fs-sig: 15px;
+
+  --r-btn: 3px;
+  --r-input: 2px;
+  --r-card: 20px;
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px;
+  --s-8: 32px; --s-12: 48px; --s-20: 80px;
+  --s-section: 72px;
+
+  --container: 1140px;
+  --container-manifesto: 903px;
 }
+@media (min-width: 768px) {
+  :root {
+    --fs-manifesto: 58px; --ls-manifesto: -3px;
+    --fs-h2: 37px; --fs-h2-contato: 32px; --fs-h3: 24px; --fs-num: 80px;
+    --s-section: 120px;
+  }
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; overflow-x: clip; background: var(--fundo) radial-gradient(60% 560px at 20% 0, rgba(255, 106, 43, .15), transparent) no-repeat; color: var(--texto);
-  font: 400 17px/1.6 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+  margin: 0; overflow-x: clip; background: var(--c-ink); color: var(--c-muted);
+  font: 400 var(--fs-body)/1.4 var(--font); -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3 { font-family: "Inter Tight", "Inter", sans-serif; margin: 0; letter-spacing: -0.025em; line-height: 1.05; }
-p { margin: 0; }
+h1, h2, h3, p { margin: 0; }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--laranja); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.caixa { max-width: var(--container); margin: 0 auto; padding: 0 var(--s-5); }
 
-.topo {
-  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
-  padding: 20px var(--pad); font-size: 14px;
+/* ---------- Topo + menu ---------- */
+.topo { position: absolute; top: 0; left: 0; right: 0; z-index: 10; color: var(--c-ink); }
+.topo-in { max-width: var(--container); margin: 0 auto; padding: var(--s-6) var(--s-5); display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; }
+.marca { font-size: var(--fs-sig-name); font-weight: 700; letter-spacing: -1px; line-height: 1.1; text-decoration: none; }
+.menu { display: flex; gap: var(--s-6); flex-wrap: wrap; font-size: var(--fs-small); font-weight: 500; }
+.menu a { padding: var(--s-2) 0; text-decoration: none; }
+.menu a:hover { text-decoration: underline; }
+.menu-btn { display: none; }
+
+/* Com JS: hambúrguer de 2 traços + menu off-canvas. Sem JS fica a nav normal acima. */
+.js .menu-btn {
+  display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 7px;
+  width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--c-ink); cursor: pointer;
+  position: relative; z-index: 2;
 }
-.marca { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
-.ponto { width: 9px; height: 9px; border-radius: 50%; background: var(--laranja); }
-.topo nav { display: flex; gap: 22px; flex-wrap: wrap; }
-.topo nav a { padding: 10px 0; text-decoration: none; color: var(--texto-2); }
-.topo nav a:hover { color: var(--texto); }
-.topo .idioma { color: var(--texto); border-bottom: 1px solid var(--linha); }
+.js .menu-btn span { display: block; height: 3px; background: currentColor; transition: transform .3s ease, width .3s ease; }
+.js .menu-btn span:first-child { width: 38px; }
+.js .menu-btn span:last-child { width: 26px; }
+.js .menu-btn[aria-expanded="true"] span { width: 32px; }
+.js .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(5px) rotate(45deg); }
+.js .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-5px) rotate(-45deg); }
+.js .menu {
+  position: fixed; inset: 0; z-index: 1; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-2);
+  background: var(--c-light); font-size: var(--fs-h2-contato); font-weight: 500; letter-spacing: -1px;
+  opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+}
+.js .menu.aberto { opacity: 1; visibility: visible; transition: opacity .3s ease, visibility 0s; } /* visível na hora: senão o focus() do 1º link falha */
+.js .menu a { padding: var(--s-2) var(--s-4); }
 
-main { padding: 0 var(--pad); max-width: 1320px; margin: 0 auto; }
-.hero { padding: clamp(24px, 4vw, 56px) 0 clamp(40px, 7vw, 100px); }
-.selo { font-size: 14px; color: var(--texto-2); margin-bottom: 24px; }
-.hero h1 { font-size: clamp(48px, 8.5vw, 124px); font-weight: 800; max-width: 14ch; }
-.destaque { color: var(--laranja); }
-.sub { margin-top: 28px; max-width: 46ch; font-size: clamp(18px, 2vw, 22px); color: var(--texto-2); }
-
+/* ---------- Hero ---------- */
+.hero { position: relative; background: var(--c-ink); color: var(--c-white); }
+/* Mobile/tablet: foto em bloco, texto abaixo sobre o #111 a partir de 92% da altura da foto. */
+.hero::before {
+  content: ""; display: block; aspect-ratio: 780 / 1278; margin-bottom: -13.1%;
+  background: url(/assets/pt/yuri-hero-mobile.jpg) center top / cover no-repeat;
+}
+.hero-in { position: relative; max-width: var(--container); margin: 0 auto; padding: 0 var(--s-5) var(--s-section); }
+.selo { font-size: var(--fs-small); color: var(--c-muted); margin-bottom: var(--s-3); }
+.hero h1 { font-size: var(--fs-h1); font-weight: 700; line-height: 1.1; letter-spacing: -1.4px; color: var(--c-white); }
+.sub { margin-top: var(--s-3); max-width: 400px; font-size: var(--fs-sub); font-weight: 500; line-height: 1.3; letter-spacing: -.4px; color: var(--c-muted); }
 .botao {
-  display: inline-block; margin-top: 36px; padding: 16px 28px; border-radius: 999px;
-  background: var(--laranja); color: #120a05; font-weight: 600; text-decoration: none;
-  transition: transform .15s ease, background .15s ease;
+  display: inline-block; margin-top: var(--s-6); padding: var(--s-3) var(--s-6); border-radius: var(--r-btn);
+  background: var(--c-white); color: var(--c-ink); font-size: var(--fs-btn); font-weight: 600; line-height: 1.5; letter-spacing: -.3px; text-decoration: none;
+  transition: transform .4s ease;
 }
-.botao:hover { background: #ff8450; transform: translateY(-2px); }
+.botao:hover { transform: translateY(-2px); }
+.assinatura, .rolar { display: none; }
 
-.bloco { padding: clamp(48px, 8vw, 110px) 0; border-top: 1px solid var(--linha); }
-#como, .sobre { padding: clamp(40px, 6vw, 72px) 0; }
-.bloco h2, .final h2 { font-size: clamp(32px, 5vw, 64px); font-weight: 700; }
-.lead { margin-top: 16px; max-width: 56ch; color: var(--texto-2); }
-
-.vitrine { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 48px; }
-.cartao { display: flex; flex-direction: column; gap: 10px; }
-.cartao .janela { transition: transform .2s ease, border-color .2s ease; }
-.cartao:hover .janela { transform: translateY(-4px); border-color: var(--laranja); }
-
-.palco { margin-top: clamp(28px, 4vw, 56px); display: flex; justify-content: center; perspective: 1600px; }
-.janela.grande { width: min(1100px, 100%); transform: rotateX(6deg); transform-origin: 50% 0; box-shadow: 0 60px 120px -30px rgba(255, 106, 43, .25); }
-.janela.grande video { aspect-ratio: 16 / 9; }
-.janela { background: var(--painel); border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; }
-.barra { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #202024; font-size: 13px; color: var(--texto-2); }
-.barra i { width: 9px; height: 9px; border-radius: 50%; background: #4a4a50; }
-.barra span { margin-left: 8px; }
-.janela video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--painel); }
-.cartao h3 { margin-top: 12px; font-size: 24px; font-weight: 700; }
-.cartao p { color: var(--texto-2); font-size: 16px; }
-.ver { margin-top: 0; padding: 10px 0; color: var(--laranja); font-weight: 600; text-decoration: none; width: fit-content; }
-.ver:hover { text-decoration: underline; }
-
-.grade { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 48px; }
-.item { padding: 28px; background: var(--painel); border: 1px solid var(--linha); border-radius: 14px; }
-.numero { font: 800 clamp(40px, 5vw, 64px)/1 "Inter Tight", sans-serif; color: var(--laranja); letter-spacing: -0.03em; }
-.item h3 { margin: 18px 0 10px; font-size: 22px; font-weight: 700; line-height: 1.15; }
-.item > p:not(.numero) { color: var(--texto-2); font-size: 16px; }
-.celular { margin-top: 24px; padding: 14px; border: 1px solid var(--linha); border-radius: 24px; background: #0e1417; }
-.exemplo { margin-bottom: 8px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-2); }
-.bolha { padding: 12px 14px; border-radius: 18px 18px 18px 4px; background: #1f2a2e; font-size: 15px; line-height: 1.5; }
-.bolha + .bolha { margin-top: 8px; }
-.bolha .link { color: #7cc4ff; }
-
-.passos { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.passos li { display: flex; gap: 18px; }
-.passos span { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--laranja); color: var(--laranja); display: grid; place-items: center; font-weight: 600; }
-.passos h3 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
-.passos p { color: var(--texto-2); font-size: 16px; }
-
-.sobre { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
-.sobre p { margin-top: 20px; max-width: 62ch; font-size: clamp(18px, 2vw, 22px); }
-.sobre .destaque-num { margin: 0; padding: 28px; border: 1px solid var(--linha); border-radius: 14px; background: var(--painel); font-size: 18px; color: var(--texto-2); }
-.sobre .destaque-num b { display: block; font: 800 clamp(48px, 6vw, 80px)/1 "Inter Tight", sans-serif; color: var(--laranja); letter-spacing: -.03em; }
-.final { padding: clamp(56px, 9vw, 130px) 0; border-top: 1px solid var(--linha); }
-.final p { margin-top: 12px; color: var(--texto-2); }
-
-.rodape {
-  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  padding: 28px var(--pad); border-top: 1px solid var(--linha); font-size: 14px; color: var(--texto-2);
+@media (min-width: 768px) {
+  .hero::before { aspect-ratio: 16 / 9; margin-bottom: -4.5%; background-image: url(/assets/pt/yuri-hero.jpg); background-position: center top; background-size: auto 100%; }
 }
-.rodape a { text-decoration: none; }
-.rodape a:hover { color: var(--texto); }
+/* Foto de fundo só a partir de 1180px: abaixo disso o rosto cai na coluna de texto. Imagem 2560x900 em altura fixa: o rosto fica sempre no mesmo lugar em relação ao centro. */
+@media (min-width: 1180px) {
+  .hero { min-height: 900px; color: var(--c-ink); background: var(--c-ink) url(/assets/pt/yuri-hero.jpg) center top / auto 100% no-repeat; }
+  .hero::before { display: none; }
+  .hero-in { padding-top: 170px; padding-bottom: 0; position: static; }
+  .selo, .hero h1, .sub { color: var(--c-ink); }
+  .hero h1, .sub { max-width: 340px; }
+  .hero .botao { background: var(--c-ink); color: var(--c-btn-text); }
+  .rolar {
+    display: block; position: absolute; left: 50%; bottom: 36px; width: 28px; height: 44px; margin-left: -14px;
+    border: 2px solid var(--c-white); border-radius: 14px;
+  }
+  .rolar::after {
+    content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px;
+    border-radius: 2px; background: var(--c-white); animation: rolar 1.6s ease-in-out infinite;
+  }
+}
+@media (min-width: 1280px) {
+  /* Rosto ~centralizado (como no thiagor): assinatura à direita dele. Borda direita do cabelo fica 335px depois do centro da imagem. */
+  .assinatura {
+    display: flex; flex-direction: column; gap: var(--s-1); position: absolute; top: 380px; left: calc(50% + 355px);
+    text-align: left; font-size: var(--fs-sig); line-height: 1.3; letter-spacing: -.4px; color: var(--c-ink);
+  }
+  .assinatura-nome { font-size: var(--fs-sig-name); line-height: 1.1; letter-spacing: -1px; }
+  .assinatura i { font-weight: 400; }
+}
+@keyframes rolar { 0%, 100% { transform: translateY(0); opacity: 1; } 60% { transform: translateY(12px); opacity: 0; } }
 
-@media (max-width: 900px) {
-  .grade, .passos, .sobre { grid-template-columns: 1fr; }
-  .janela.grande { transform: none; }
+/* Entrada do hero: fade escalonado. Só CSS, então sem JS o conteúdo aparece igual. */
+@keyframes entra { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.hero-in > * { animation: entra .8s ease both; }
+.hero-in > .selo { animation-delay: .1s; }
+.hero-in > h1 { animation-delay: .2s; }
+.hero-in > .sub { animation-delay: .3s; }
+.hero-in > .botao { animation-delay: .4s; }
+.hero-in > .assinatura { animation-delay: .5s; }
+
+/* ---------- Manifesto ---------- */
+.manifesto { padding: var(--s-section) var(--s-5) var(--s-12); }
+.manifesto p {
+  max-width: var(--container-manifesto); margin: 0 auto;
+  font-size: var(--fs-manifesto); font-weight: 600; line-height: 1; letter-spacing: var(--ls-manifesto);
+  padding-bottom: 10px; background: var(--grad-manifesto) 0 0 / 100% 220% no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; text-wrap: pretty;
+  /* 220%: gradiente esticado para a última linha ficar legível (~#B0AAA7), como no print 02 do thiagor. */
 }
-@media (max-width: 700px) {
-  .topo nav a:not(.idioma) { display: none; }
-  .vitrine { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 20px; margin-right: calc(var(--pad) * -1); padding-right: var(--pad); padding-bottom: 8px; }
-  .vitrine .cartao { flex: 0 0 82vw; scroll-snap-align: start; }
-  .rodape { flex-direction: column; }
+
+/* ---------- Seções ---------- */
+.bloco { padding: var(--s-section) 0; }
+.bloco h2 { font-size: var(--fs-h2); font-weight: 700; line-height: 1.1; letter-spacing: -.8px; color: var(--c-white); }
+.lead { margin-top: var(--s-4); max-width: 560px; }
+
+/* Projetos */
+.vitrine { display: grid; gap: var(--s-12) var(--s-5); margin-top: var(--s-12); }
+.cartao { display: flex; flex-direction: column; gap: var(--s-2); }
+.midia { border-radius: var(--r-card); overflow: hidden; background: var(--c-black); }
+.midia video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .4s ease; }
+.cartao:hover .midia video { transform: scale(1.04); }
+.url { margin-top: var(--s-3); font-size: var(--fs-label); letter-spacing: 2.5px; }
+.cartao h3, .pilares h3 { font-size: var(--fs-h3); font-weight: 700; line-height: 1.1; letter-spacing: -1px; color: var(--c-white); }
+.ver { padding: var(--s-2) 0; width: fit-content; color: var(--c-white); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--linha-escuro); }
+.ver:hover { border-color: currentColor; }
+@media (min-width: 768px) { .vitrine { grid-template-columns: repeat(2, 1fr); } }
+
+/* Cards entram e saem de cena com o scroll (sem suporte: ficam visíveis). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cartao { animation: cena linear both; animation-timeline: view(); }
+  }
 }
+@keyframes cena { 0% { opacity: .1; } 30%, 75% { opacity: 1; } 100% { opacity: .1; } }
+
+/* Pilares */
+.pilares { list-style: none; margin: var(--s-12) 0 0; padding: 0; display: grid; gap: var(--s-8) var(--s-5); }
+.pilares li { padding-top: var(--s-8); border-top: 1px solid var(--linha-escuro); }
+.rotulo { display: block; margin-bottom: var(--s-3); font-size: var(--fs-label); line-height: 1; letter-spacing: 2.5px; }
+.pilares p { margin-top: var(--s-4); }
+@media (min-width: 1024px) { .pilares { grid-template-columns: repeat(3, 1fr); } }
+
+/* Bloco claro */
+.claro { background: var(--c-warm); color: var(--c-body-light); }
+.claro h2 { color: var(--c-ink); }
+.claro-grade { display: grid; gap: var(--s-12); }
+.quem { margin-top: var(--s-12); padding-top: var(--s-12); border-top: 1px solid var(--linha-claro); }
+.quem p { margin-top: var(--s-4); }
+.numeros { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-8); }
+.numero { font-size: var(--fs-num); font-weight: 400; line-height: 1; letter-spacing: -1px; color: var(--c-label); }
+.numeros h3 { margin-top: var(--s-3); font-size: var(--fs-h3-lista); font-weight: 600; line-height: 1.1; letter-spacing: -.7px; color: var(--c-ink); }
+.numeros h3 + p { margin-top: var(--s-2); }
+@media (min-width: 1024px) { .claro-grade { grid-template-columns: 1fr 1fr; gap: var(--s-20); } }
+
+/* Contato */
+.contato h2 { font-size: var(--fs-h2-contato); font-weight: 600; letter-spacing: -1px; }
+.contato-grade { display: grid; gap: var(--s-12); }
+.contato-grade > div > p { margin-top: var(--s-4); }
+.email { display: block; width: fit-content; margin-top: var(--s-6); padding: var(--s-2) 0; font-size: 18px; color: var(--c-white); text-decoration: none; }
+.email:hover { text-decoration: underline; }
+.botao.verde { margin-top: var(--s-4); background: var(--c-whatsapp); color: var(--c-ink); }
+.form { display: grid; gap: var(--s-3); }
+.form input, .form textarea {
+  width: 100%; min-height: 44px; padding: var(--s-3) var(--s-4); border: 1px solid var(--c-muted); border-radius: var(--r-input);
+  background: transparent; color: var(--c-white); font: 400 var(--fs-small)/1.4 var(--font);
+}
+.form textarea { resize: vertical; }
+.form ::placeholder { color: var(--c-muted); opacity: 1; }
+.form input:focus-visible, .form textarea:focus-visible { outline-offset: 0; border-color: var(--c-white); }
+.enviar {
+  min-height: 48px; border: 0; border-radius: var(--r-btn); background: var(--c-white); color: var(--c-ink);
+  font: 600 var(--fs-btn)/1 var(--font); letter-spacing: -.3px; cursor: pointer;
+}
+.enviar:disabled { opacity: .6; cursor: progress; }
+.pote { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.aviso { color: var(--c-white); }
+.aviso:empty { display: none; }
+@media (min-width: 1024px) { .contato-grade { grid-template-columns: 1fr 1fr; gap: var(--s-20); } }
+
+/* Rodapé */
+.rodape { align-items: center;
+  display: flex; justify-content: center; gap: var(--s-4) var(--s-8); flex-wrap: wrap;
+  padding: var(--s-8) var(--s-5); background: var(--c-black); font-size: var(--fs-small);
+}
+.rodape a { padding: var(--s-2) 0; text-decoration: none; }
+.rodape a:hover { color: var(--c-white); }
+@media (max-width: 767px) { .rodape { flex-direction: column; align-items: center; gap: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .botao, .cartao .janela { transition: none; }
-  .cartao:hover .janela { transform: none; }
-  .janela.grande { transform: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .cartao:hover .midia video, .botao:hover { transform: none; }
 }
+
+/* Evita palavra sozinha na última linha dos textos corridos. */
+p, h1, h2, h3 { text-wrap: pretty; }

@@ -5,3 +5,6 @@ cases-automacao/
 proposta/
 .superpowers/
 CONTEXT.md
+TIME.md
+api/*.test.js
+.impeccable/
